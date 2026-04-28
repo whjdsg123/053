@@ -1,0 +1,82 @@
+<view class="payment-page">
+  <view class="amount-section bg-white p-30 mb-20">
+    <view class="amount-label text-gray text-center">支付金额</view>
+    <view class="amount-value text-center mt-20">
+      <text class="currency text-primary">¥</text>
+      <text class="number text-primary text-bold">{{amount}}</text>
+    </view>
+    <view class="order-no text-center mt-20 text-gray text-small">
+      <text>订单号: {{orderNo}}</text>
+    </view>
+  </view>
+
+  <view class="method-section bg-white mb-20">
+    <view class="section-header p-30 border-bottom">
+      <text class="text-bold">选择支付方式</text>
+    </view>
+    <view class="method-list">
+      <view class="method-item flex flex-between flex-center p-30 border-bottom {{paymentMethod === 'wechat' ? 'active' : ''}}" bindtap="selectPaymentMethod" data-method="wechat">
+        <view class="method-info flex flex-center">
+          <view class="method-icon wechat">
+            <text class="iconfont icon-wechat"></text>
+          </view>
+          <view class="method-detail ml-20">
+            <view class="method-name text-bold">微信支付</view>
+            <view class="method-desc text-gray text-small">推荐使用</view>
+          </view>
+        </view>
+        <view class="method-radio {{paymentMethod === 'wechat' ? 'checked' : ''}}">
+          <text class="iconfont {{paymentMethod === 'wechat' ? 'icon-check-circle' : 'icon-circle'}}" wx:if="{{paymentMethod === 'wechat'}}"></text>
+        </view>
+      </view>
+
+      <view class="method-item flex flex-between flex-center p-30 border-bottom {{paymentMethod === 'alipay' ? 'active' : ''}}" bindtap="selectPaymentMethod" data-method="alipay">
+        <view class="method-info flex flex-center">
+          <view class="method-icon alipay">
+            <text class="iconfont icon-alipay"></text>
+          </view>
+          <view class="method-detail ml-20">
+            <view class="method-name text-bold">支付宝</view>
+            <view class="method-desc text-gray text-small">支付宝快捷支付</view>
+          </view>
+        </view>
+        <view class="method-radio {{paymentMethod === 'alipay' ? 'checked' : ''}}">
+          <text class="iconfont {{paymentMethod === 'alipay' ? 'icon-check-circle' : 'icon-circle'}}" wx:if="{{paymentMethod === 'alipay'}}"></text>
+        </view>
+      </view>
+
+      <view class="method-item flex flex-between flex-center p-30 {{paymentMethod === 'cash' ? 'active' : ''}}" bindtap="selectPaymentMethod" data-method="cash">
+        <view class="method-info flex flex-center">
+          <view class="method-icon cash">
+            <text class="iconfont icon-cash"></text>
+          </view>
+          <view class="method-detail ml-20">
+            <view class="method-name text-bold">现金支付</view>
+            <view class="method-desc text-gray text-small">前台现金支付</view>
+          </view>
+        </view>
+        <view class="method-radio {{paymentMethod === 'cash' ? 'checked' : ''}}">
+          <text class="iconfont {{paymentMethod === 'cash' ? 'icon-check-circle' : 'icon-circle'}}" wx:if="{{paymentMethod === 'cash'}}"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="hint-section bg-white p-30 mb-20">
+    <view class="hint-item flex flex-start">
+      <text class="hint-icon text-warning">💡</text>
+      <view class="hint-content ml-20">
+        <view class="hint-title text-gray text-small">支付提示</view>
+        <view class="hint-desc text-gray text-small mt-10">
+          这是演示支付，实际支付需要配置微信支付商户号。点击确认支付将模拟支付成功。
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar safe-area-bottom">
+    <view class="pay-btn btn btn-primary btn-block btn-large {{paying ? 'btn-disabled' : ''}}" bindtap="confirmPayment">
+      <text>{{paying ? '支付中...' : '确认支付 ¥' + amount}}</text>
+    </view>
+  </view>
+</view>

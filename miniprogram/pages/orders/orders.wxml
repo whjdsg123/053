@@ -1,0 +1,80 @@
+<view class="orders-page">
+  <scroll-view class="tab-bar" scroll-x="{{true}}">
+    <view class="tabs flex">
+      <view class="tab-item {{currentTab === item.key ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key" bindtap="switchTab" data-key="{{item.key}}">
+        <text class="tab-text">{{item.label}}</text>
+        <view class="tab-indicator" wx:if="{{currentTab === item.key}}"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="empty-state" wx:if="{{!isLoggedIn}}">
+    <image class="empty-icon" src="/assets/images/empty-order.png" mode="aspectFit"></image>
+    <view class="empty-text text-gray">登录后查看订单</view>
+    <view class="login-btn btn btn-primary mt-30" bindtap="goToLogin">
+      <text>立即登录</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading && orders.length === 0}}">
+    <image class="empty-icon" src="/assets/images/empty-order.png" mode="aspectFit"></image>
+    <view class="empty-text text-gray">暂无订单</view>
+    <view class="go-menu-btn btn btn-primary mt-30" bindtap="goToMenu">
+      <text>去点餐</text>
+    </view>
+  </view>
+
+  <scroll-view class="order-list" scroll-y="{{true}}" wx:else>
+    <view class="order-card card mb-20" wx:for="{{orders}}" wx:key="id" bindtap="viewOrderDetail" data-id="{{item.id}}">
+      <view class="card-header flex flex-between flex-center p-30 border-bottom">
+        <view class="order-no text-gray text-small">
+          <text>订单号: {{item.orderNo}}</text>
+        </view>
+        <view class="order-status">
+          <view class="tag {{getStatusTagClass(item.status)}}">{{getStatusText(item.status)}}</view>
+        </view>
+      </view>
+
+      <view class="card-body p-30">
+        <view class="order-dishes flex">
+          <view class="dish-image-wrap flex" wx:if="{{item.items && item.items.length > 0}}">
+            <image class="dish-image" src="{{it.image}}" wx:for="{{item.items.slice(0, 4)}}" wx:for-item="it" wx:key="index" mode="aspectFill"></image>
+            <view class="more-count flex flex-center" wx:if="{{item.items.length > 4}}">
+              <text>+{{item.items.length - 4}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="order-info mt-20 flex flex-between">
+          <view class="order-extra text-gray text-small">
+            <text wx:if="{{item.tableNumber}}">桌号: {{item.tableNumber}}</text>
+            <text wx:if="{{item.peopleCount}}"> | {{item.peopleCount}}人</text>
+          </view>
+          <view class="order-amount">
+            <text class="amount-label text-gray text-small">共{{item.items ? item.items.length : 0}}件 合计:</text>
+            <text class="amount-value text-primary text-bold ml-10">¥{{item.payableAmount || item.totalAmount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card-footer p-30 border-top" wx:if="{{item.status === 'pending' || item.status === 'confirmed' || item.status === 'ready'}}">
+        <view class="footer-actions flex flex-end">
+          <view class="action-btn cancel" wx:if="{{item.status === 'pending'}}" catchtap="cancelOrder" data-id="{{item.id}}">
+            <text>取消订单</text>
+          </view>
+          <view class="action-btn primary" wx:if="{{item.status === 'pending'}}" catchtap="goToPayment" data-id="{{item.id}}" data-order-no="{{item.orderNo}}" data-amount="{{item.payableAmount || item.totalAmount}}">
+            <text>去支付</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading && orders.length > 0}}">
+      <text class="text-gray text-small">加载中...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && orders.length > 0}}">
+      <text class="text-gray text-small">没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

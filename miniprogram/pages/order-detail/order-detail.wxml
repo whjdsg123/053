@@ -1,0 +1,123 @@
+<view class="detail-page" wx:if="{{order}}">
+  <view class="status-section p-30">
+    <view class="status-icon">{{getStatusIcon(order.status)}}</view>
+    <view class="status-text text-bold text-large mt-20">{{getStatusText(order.status)}}</view>
+    <view class="status-desc text-small mt-10" wx:if="{{order.status === 'preparing'}}">
+      <text>厨师正在为您精心制作，请稍候...</text>
+    </view>
+    <view class="status-desc text-small mt-10" wx:if="{{order.status === 'ready'}}">
+      <text>您的订单已全部制作完成，请到前台取餐</text>
+    </view>
+  </view>
+
+  <view class="info-section card mb-20">
+    <view class="info-item flex flex-between flex-center p-30 border-bottom">
+      <view class="item-label text-gray">桌号</view>
+      <view class="item-value text-bold">{{order.tableNumber || '-'}}</view>
+    </view>
+    <view class="info-item flex flex-between flex-center p-30 border-bottom">
+      <view class="item-label text-gray">用餐人数</view>
+      <view class="item-value">{{order.peopleCount || 1}}人</view>
+    </view>
+    <view class="info-item flex flex-between flex-center p-30 border-bottom" wx:if="{{order.payment}}">
+      <view class="item-label text-gray">支付状态</view>
+      <view class="item-value">
+        <view class="tag {{order.payment.status === 'success' ? 'tag-success' : 'tag-warning'}}">
+          {{getPaymentStatusText(order.payment.status)}}
+        </view>
+      </view>
+    </view>
+    <view class="info-item flex flex-between flex-center p-30" wx:if="{{order.remark}}">
+      <view class="item-label text-gray">备注</view>
+      <view class="item-value">{{order.remark}}</view>
+    </view>
+  </view>
+
+  <view class="dishes-section card mb-20">
+    <view class="section-header p-30 border-bottom">
+      <text class="text-bold">菜品列表</text>
+    </view>
+    <view class="dish-list">
+      <view class="dish-item flex p-30 border-bottom" wx:for="{{order.items}}" wx:key="id">
+        <image class="dish-image" src="{{item.dishImage}}" mode="aspectFill"></image>
+        <view class="dish-info flex-1 ml-20 flex flex-column flex-between">
+          <view>
+            <view class="dish-name text-bold">{{item.dishName}}</view>
+            <view class="dish-spec text-gray text-small mt-10" wx:if="{{item.specificationText}}">{{item.specificationText}}</view>
+            <view class="dish-remark text-primary text-small mt-10" wx:if="{{item.remark}}">备注: {{item.remark}}</view>
+          </view>
+          <view class="dish-bottom flex flex-between flex-center">
+            <view class="dish-price">
+              <text class="price-current text-primary text-bold">¥{{item.price}}</text>
+              <text class="price-original text-gray text-small text-line-through ml-10" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="dish-quantity text-gray">x{{item.quantity}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="price-section card mb-20">
+    <view class="section-header p-30 border-bottom">
+      <text class="text-bold">订单金额</text>
+    </view>
+    <view class="price-list p-30">
+      <view class="price-item flex flex-between mb-20">
+        <text class="item-label text-gray">菜品金额</text>
+        <text class="item-value">¥{{order.totalAmount}}</text>
+      </view>
+      <view class="price-item flex flex-between mb-20" wx:if="{{order.discountAmount > 0}}">
+        <text class="item-label text-gray">优惠金额</text>
+        <text class="item-value text-primary">-¥{{order.discountAmount}}</text>
+      </view>
+      <view class="price-item flex flex-between total border-top pt-20">
+        <text class="item-label text-bold">实付金额</text>
+        <text class="item-value text-primary text-bold text-large">¥{{order.paidAmount || order.payableAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="order-info-section card mb-20">
+    <view class="section-header p-30 border-bottom">
+      <text class="text-bold">订单信息</text>
+    </view>
+    <view class="info-list p-30">
+      <view class="info-item flex flex-between mb-20">
+        <text class="item-label text-gray">订单编号</text>
+        <text class="item-value">{{order.orderNo}}</text>
+      </view>
+      <view class="info-item flex flex-between mb-20">
+        <text class="item-label text-gray">下单时间</text>
+        <text class="item-value">{{order.createdAt}}</text>
+      </view>
+      <view class="info-item flex flex-between mb-20" wx:if="{{order.paidAt}}">
+        <text class="item-label text-gray">支付时间</text>
+        <text class="item-value">{{order.paidAt}}</text>
+      </view>
+      <view class="info-item flex flex-between" wx:if="{{order.completedAt}}">
+        <text class="item-label text-gray">完成时间</text>
+        <text class="item-value">{{order.completedAt}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar safe-area-bottom" wx:if="{{order.status === 'pending' || order.status === 'confirmed' || order.status === 'preparing'}}">
+    <view class="bar-actions flex">
+      <view class="action-btn flex-1 text-center" bindtap="callShop">
+        <text class="iconfont icon-phone text-primary"></text>
+        <text class="action-text text-primary ml-10">联系商家</text>
+      </view>
+      <view class="action-btn cancel flex-1" wx:if="{{order.status === 'pending'}}" bindtap="cancelOrder">
+        <text>取消订单</text>
+      </view>
+      <view class="action-btn primary flex-1" wx:if="{{order.status === 'pending'}}" bindtap="goToPayment">
+        <text>去支付</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">
+  <text class="text-gray">加载中...</text>
+</view>

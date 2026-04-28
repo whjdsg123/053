@@ -1,0 +1,156 @@
+.payment-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 140rpx;
+}
+
+.amount-section {
+  text-align: center;
+}
+
+.amount-label {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.amount-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.currency {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.number {
+  font-size: 72rpx;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #BFBFBF;
+}
+
+.section-header {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.method-item {
+  position: relative;
+}
+
+.method-item.active {
+  background-color: #FFF9F9;
+}
+
+.method-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background-color: #FF6B6B;
+}
+
+.method-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.method-icon.wechat {
+  background-color: #07C160;
+}
+
+.method-icon.alipay {
+  background-color: #1677FF;
+}
+
+.method-icon.cash {
+  background-color: #FAAD14;
+}
+
+.method-icon .iconfont {
+  font-size: 40rpx;
+  color: #FFFFFF;
+}
+
+.method-name {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.method-desc {
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+.method-radio .iconfont {
+  font-size: 40rpx;
+}
+
+.method-radio .icon-circle {
+  color: #D9D9D9;
+}
+
+.method-radio .icon-check-circle {
+  color: #FF6B6B;
+}
+
+.hint-section {
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+}
+
+.hint-item {
+  display: flex;
+}
+
+.hint-icon {
+  font-size: 32rpx;
+  margin-top: 4rpx;
+}
+
+.hint-title {
+  color: #666666;
+}
+
+.hint-desc {
+  color: #999999;
+  line-height: 1.6;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.pay-btn {
+  border-radius: 40rpx;
+}
+
+.pay-btn text {
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.btn-disabled {
+  background-color: #D9D9D9 !important;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid #F5F5F5;
+}

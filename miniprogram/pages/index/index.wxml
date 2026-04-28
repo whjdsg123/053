@@ -1,0 +1,134 @@
+<view class="page">
+  <view class="header bg-primary p-30 flex flex-between flex-center">
+    <view class="header-left">
+      <view class="user-info flex flex-center" wx:if="{{isLoggedIn}}">
+        <image class="user-avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="user-detail ml-20">
+          <view class="user-name text-white text-bold">{{userInfo.nickname || '顾客'}}</view>
+          <view class="user-desc text-white text-small opacity-80">欢迎光临</view>
+        </view>
+      </view>
+      <view class="login-btn" wx:else bindtap="handleLogin">
+        <view class="text-white">点击登录</view>
+      </view>
+    </view>
+    <view class="header-right">
+      <view class="table-info" wx:if="{{tableInfo}}" bindtap="clearTable">
+        <view class="table-number text-white text-bold">{{tableInfo.tableNumber}}</view>
+        <view class="table-desc text-white text-small opacity-80">桌号</view>
+      </view>
+      <view class="scan-btn" wx:else bindtap="scanQRCode">
+        <text class="iconfont icon-scan text-white"></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="banner-section" wx:if="{{banners.length > 0}}">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}" circular="{{true}}">
+      <swiper-item wx:for="{{banners}}" wx:key="index" bindtap="onBannerTap" data-index="{{index}}">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="action-section p-20">
+    <view class="action-grid">
+      <view class="action-item flex flex-column flex-center" bindtap="goToQueue">
+        <view class="action-icon bg-primary">
+          <text class="iconfont icon-queue"></text>
+        </view>
+        <view class="action-text text-small mt-10">排队取号</view>
+      </view>
+      <view class="action-item flex flex-column flex-center" bindtap="goToMenu">
+        <view class="action-icon bg-success">
+          <text class="iconfont icon-menu"></text>
+        </view>
+        <view class="action-text text-small mt-10">立即点餐</view>
+      </view>
+      <view class="action-item flex flex-column flex-center" bindtap="goToOrders">
+        <view class="action-icon bg-warning">
+          <text class="iconfont icon-order"></text>
+        </view>
+        <view class="action-text text-small mt-10">我的订单</view>
+      </view>
+      <view class="action-item flex flex-column flex-center" bindtap="scanQRCode">
+        <view class="action-icon bg-danger">
+          <text class="iconfont icon-scan"></text>
+        </view>
+        <view class="action-text text-small mt-10">扫码入座</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="promotion-section p-20" wx:if="{{currentPromotions.length > 0}}">
+    <view class="section-header flex flex-between mb-20">
+      <view class="section-title text-bold text-large">限时优惠</view>
+    </view>
+    <scroll-view class="promotion-scroll" scroll-x="{{true}}">
+      <view class="promotion-list flex">
+        <view class="promotion-item mr-20" wx:for="{{currentPromotions}}" wx:key="id">
+          <view class="promotion-badge">{{item.type === 'discount' ? (item.discountValue * 10 + '折') : (item.type === 'full_reduction' ? '满减' : '特价')}}</view>
+          <view class="promotion-name text-bold">{{item.name}}</view>
+          <view class="promotion-desc text-gray text-small">{{item.description}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="recommend-section p-20" wx:if="{{hotDishes.length > 0}}">
+    <view class="section-header flex flex-between mb-20">
+      <view class="section-title text-bold text-large">🔥 热门推荐</view>
+      <view class="section-more text-primary" bindtap="goToMenu">查看更多 ></view>
+    </view>
+    <view class="dish-grid">
+      <view class="dish-item card" wx:for="{{hotDishes}}" wx:key="id" bindtap="viewDish" data-id="{{item.id}}">
+        <image class="dish-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="dish-info p-20">
+          <view class="dish-name text-bold text-ellipsis">{{item.name}}</view>
+          <view class="dish-tags mt-10" wx:if="{{item.tags}}">
+            <view class="tag tag-primary" wx:for="{{item.tags.split(',')}}" wx:key="index">{{item}}</view>
+          </view>
+          <view class="dish-bottom flex flex-between flex-center mt-20">
+            <view class="dish-price">
+              <text class="price-current text-primary text-bold text-large">¥{{item.discountPrice || item.price}}</text>
+              <text class="price-original text-gray text-small text-line-through ml-10" wx:if="{{item.discountPrice}}">¥{{item.price}}</text>
+            </view>
+            <view class="add-btn" catchtap="addToCart" data-dish="{{item}}">
+              <text class="iconfont icon-plus"></text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="recommend-section p-20" wx:if="{{recommendedDishes.length > 0}}">
+    <view class="section-header flex flex-between mb-20">
+      <view class="section-title text-bold text-large">⭐ 店长推荐</view>
+    </view>
+    <view class="dish-list">
+      <view class="dish-item-horizontal flex p-20 bg-white rounded mb-20 shadow" wx:for="{{recommendedDishes}}" wx:key="id" bindtap="viewDish" data-id="{{item.id}}">
+        <image class="dish-image-small" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="dish-info-horizontal flex-1 ml-20 flex flex-column flex-between">
+          <view>
+            <view class="dish-name text-bold">{{item.name}}</view>
+            <view class="dish-desc text-gray text-small mt-10 text-ellipsis-2">{{item.description}}</view>
+          </view>
+          <view class="dish-bottom flex flex-between flex-center">
+            <view class="dish-price">
+              <text class="price-current text-primary text-bold">¥{{item.discountPrice || item.price}}</text>
+            </view>
+            <view class="add-btn" catchtap="addToCart" data-dish="{{item}}">
+              <text class="iconfont icon-plus"></text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && hotDishes.length === 0 && recommendedDishes.length === 0}}">
+    <image class="empty-state-icon" src="/assets/images/empty-menu.png" mode="aspectFit"></image>
+    <view class="empty-state-text">暂无菜品数据</view>
+  </view>
+</view>

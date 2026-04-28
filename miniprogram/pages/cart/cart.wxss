@@ -1,0 +1,299 @@
+.cart-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-bar {
+  background-color: #FFFFFF;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.table-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.table-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.people-count {
+  display: flex;
+  align-items: center;
+}
+
+.count-label {
+  font-size: 26rpx;
+  color: #666666;
+  margin-right: 10rpx;
+}
+
+.count-value {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  background-color: #F5F5F5;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 240rpx;
+  height: 240rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  margin-top: 30rpx;
+}
+
+.cart-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.cart-list {
+  flex: 1;
+  padding: 20rpx;
+  padding-bottom: 160rpx;
+}
+
+.cart-item {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+}
+
+.item-header {
+  position: relative;
+}
+
+.item-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+}
+
+.item-name {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.item-spec {
+  color: #999999;
+}
+
+.price-current {
+  font-size: 32rpx;
+}
+
+.remove-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spiciness {
+  display: flex;
+  align-items: center;
+}
+
+.spiciness-icon {
+  margin-right: 4rpx;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-btn.minus {
+  background-color: #F5F5F5;
+  border: 2rpx solid #E5E5E5;
+}
+
+.quantity-btn.plus {
+  background-color: #FF6B6B;
+}
+
+.quantity-btn .iconfont {
+  font-size: 24rpx;
+}
+
+.quantity-btn.minus .iconfont {
+  color: #999999;
+}
+
+.quantity-btn.plus .iconfont {
+  color: #FFFFFF;
+}
+
+.quantity-num {
+  width: 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.remark-section {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+}
+
+.remark-title {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 100rpx;
+  padding: 20rpx;
+  background-color: #F8F8F8;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.bar-left {
+  flex: 1;
+}
+
+.total-info {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-label {
+  font-size: 26rpx;
+  color: #666666;
+  margin-right: 10rpx;
+}
+
+.total-amount {
+  font-size: 40rpx;
+}
+
+.text-xx-large {
+  font-size: 40rpx;
+}
+
+.total-count {
+  color: #999999;
+}
+
+.submit-btn {
+  padding: 24rpx 60rpx;
+  border-radius: 40rpx;
+}
+
+.submit-btn text {
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.btn-disabled {
+  background-color: #D9D9D9 !important;
+}
+
+.login-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.login-box {
+  width: 600rpx;
+  text-align: center;
+}
+
+.login-icon {
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.login-title {
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.login-desc {
+  color: #999999;
+  line-height: 1.5;
+}
+
+.login-btn {
+  border-radius: 40rpx;
+}
+
+.login-btn text {
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.icon-arrow-down {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.border-top {
+  border-top: 1rpx solid #F5F5F5;
+}
