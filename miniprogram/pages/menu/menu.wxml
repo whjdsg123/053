@@ -1,0 +1,130 @@
+<view class="menu-page">
+  <view class="table-bar" wx:if="{{tableInfo}}">
+    <view class="table-info">
+      <text class="table-icon">📍</text>
+      <text class="table-text">{{tableInfo.tableNumber}} - {{tableInfo.tableName || '已入座'}}</text>
+    </view>
+  </view>
+
+  <view class="menu-container flex">
+    <scroll-view class="category-sidebar" scroll-y="{{true}}">
+      <view class="category-item {{currentCategoryId === item.id ? 'active' : ''}}" 
+            wx:for="{{categories}}" 
+            wx:key="id" 
+            bindtap="selectCategory" 
+            data-id="{{item.id}}">
+        <view class="category-name">{{item.name}}</view>
+        <view class="category-icon">{{item.icon}}</view>
+      </view>
+    </scroll-view>
+
+    <scroll-view class="dish-list" scroll-y="{{true}}">
+      <view class="dish-item flex p-20 bg-white mb-20" wx:for="{{dishes}}" wx:key="id">
+        <image class="dish-image" src="{{item.image}}" mode="aspectFill" bindtap="showDishDetail" data-dish="{{item}}"></image>
+        <view class="dish-info flex-1 ml-20 flex flex-column flex-between">
+          <view>
+            <view class="dish-name text-bold" bindtap="showDishDetail" data-dish="{{item}}">{{item.name}}</view>
+            <view class="dish-tags mt-10" wx:if="{{item.tags}}">
+              <view class="tag tag-primary" wx:for="{{item.tags.split(',')}}" wx:for-item="tag" wx:key="index">{{tag}}</view>
+            </view>
+            <view class="spiciness mt-10" wx:if="{{item.spiciness > 0}}">
+              <text class="spiciness-icon spiciness-{{item.spiciness}}" wx:for="{{item.spiciness}}" wx:key="index">🌶️</text>
+            </view>
+            <view class="dish-sales text-gray text-small mt-10">已售{{item.sales}}份</view>
+          </view>
+          <view class="dish-bottom flex flex-between flex-center">
+            <view class="dish-price">
+              <text class="price-current text-primary text-bold text-large">¥{{item.discountPrice || item.price}}</text>
+              <text class="price-original text-gray text-small text-line-through ml-10" wx:if="{{item.discountPrice}}">¥{{item.price}}</text>
+            </view>
+            <view class="quantity-control">
+              <view class="quantity-btn minus" wx:if="{{item.cartQuantity > 0}}" bindtap="quickRemove" data-dish="{{item}}">
+                <text class="iconfont icon-minus"></text>
+              </view>
+              <text class="quantity-num" wx:if="{{item.cartQuantity > 0}}">{{item.cartQuantity}}</text>
+              <view class="quantity-btn plus" bindtap="quickAdd" data-dish="{{item}}">
+                <text class="iconfont icon-plus"></text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{!loading && dishes.length === 0}}">
+        <image class="empty-state-icon" src="/assets/images/empty-menu.png" mode="aspectFit"></image>
+        <view class="empty-state-text">暂无菜品</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="cart-bar safe-area-bottom" wx:if="{{cartTotal.totalQuantity > 0}}">
+    <view class="cart-icon" bindtap="goToCart">
+      <text class="iconfont icon-cart"></text>
+      <view class="cart-badge">{{cartTotal.totalQuantity}}</view>
+    </view>
+    <view class="cart-info" bindtap="goToCart">
+      <view class="cart-amount">
+        <text class="amount-label">合计:</text>
+        <text class="amount-value text-primary text-bold text-large">¥{{cartTotal.totalAmount}}</text>
+      </view>
+      <view class="cart-desc text-gray text-small">另需配送费¥0 | 支持在线支付</view>
+    </view>
+    <view class="checkout-btn btn btn-primary" bindtap="goToCheckout">
+      <text>去结算</text>
+    </view>
+  </view>
+
+  <view class="dish-detail-modal" wx:if="{{showDishDetail && currentDish}}">
+    <view class="modal-mask" bindtap="closeDishDetail"></view>
+    <view class="modal-content">
+      <view class="modal-close" bindtap="closeDishDetail">
+        <text class="iconfont icon-close"></text>
+      </view>
+      <image class="modal-image" src="{{currentDish.image}}" mode="aspectFill"></image>
+      <view class="modal-body p-30">
+        <view class="modal-name text-bold text-large">{{currentDish.name}}</view>
+        <view class="modal-price mt-20">
+          <text class="price-current text-primary text-bold text-xx-large">¥{{currentDish.discountPrice || currentDish.price}}</text>
+          <text class="price-original text-gray text-small text-line-through ml-20" wx:if="{{currentDish.discountPrice}}">¥{{currentDish.price}}</text>
+        </view>
+        <view class="modal-desc mt-20 text-gray" wx:if="{{currentDish.description}}">
+          <text>{{currentDish.description}}</text>
+        </view>
+        <view class="modal-tags mt-20" wx:if="{{currentDish.tags}}">
+          <view class="tag tag-primary mr-10" wx:for="{{currentDish.tags.split(',')}}" wx:for-item="tag" wx:key="index">{{tag}}</view>
+        </view>
+        <view class="modal-spiciness mt-20" wx:if="{{currentDish.spiciness > 0}}">
+          <text class="spiciness-label">辣度:</text>
+          <text class="spiciness-icon spiciness-{{currentDish.spiciness}}" wx:for="{{currentDish.spiciness}}" wx:key="index">🌶️</text>
+        </view>
+        <view class="modal-sales mt-20 text-gray text-small">
+          <text>已售{{currentDish.sales}}份 | 约{{currentDish.averageCookTime}}分钟</text>
+        </view>
+
+        <view class="modal-spec mt-30">
+          <view class="spec-title text-bold">口味/备注</view>
+          <view class="spec-options mt-20">
+            <view class="spec-item text-center p-20 bg-gray rounded mr-20 mb-20">微辣</view>
+            <view class="spec-item text-center p-20 bg-gray rounded mr-20 mb-20">中辣</view>
+            <view class="spec-item text-center p-20 bg-gray rounded mr-20 mb-20">特辣</view>
+            <view class="spec-item text-center p-20 bg-gray rounded mr-20 mb-20">不辣</view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer flex flex-between flex-center p-30 border-top">
+        <view class="quantity-control">
+          <view class="quantity-btn minus {{currentQuantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQuantity">
+            <text class="iconfont icon-minus"></text>
+          </view>
+          <text class="quantity-num">{{currentQuantity}}</text>
+          <view class="quantity-btn plus" bindtap="increaseQuantity">
+            <text class="iconfont icon-plus"></text>
+          </view>
+        </view>
+        <view class="add-btn-large btn btn-primary btn-large" bindtap="addDishToCart">
+          <text>加入购物车</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
