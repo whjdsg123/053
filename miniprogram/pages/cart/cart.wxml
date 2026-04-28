@@ -1,0 +1,96 @@
+<view class="cart-page">
+  <view class="table-bar" wx:if="{{tableInfo}}">
+    <view class="table-info">
+      <text class="table-icon">📍</text>
+      <text class="table-text">桌号: {{tableInfo.tableNumber}}</text>
+    </view>
+    <view class="people-count">
+      <text class="count-label">用餐人数:</text>
+      <picker mode="selector" range="{{[1,2,3,4,5,6,7,8,9,10]}}" value="{{peopleCount - 1}}" bindchange="onPeopleCountChange">
+        <view class="count-value">
+          <text>{{peopleCount}}人</text>
+          <text class="iconfont icon-arrow-down ml-10"></text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{cart.length === 0}}">
+    <image class="empty-icon" src="/assets/images/empty-cart.png" mode="aspectFit"></image>
+    <view class="empty-text text-gray">购物车是空的</view>
+    <view class="empty-btn btn btn-primary mt-30" bindtap="goToMenu">
+      <text>去点餐</text>
+    </view>
+  </view>
+
+  <view class="cart-content" wx:else>
+    <scroll-view class="cart-list" scroll-y="{{true}}">
+      <view class="cart-item card p-20 mb-20" wx:for="{{cart}}" wx:key="cartId">
+        <view class="item-header flex flex-between">
+          <view class="item-info flex">
+            <image class="item-image" src="{{item.dishImage}}" mode="aspectFill"></image>
+            <view class="item-detail ml-20 flex flex-column flex-between">
+              <view>
+                <view class="item-name text-bold">{{item.dishName}}</view>
+                <view class="item-spec text-gray text-small mt-10" wx:if="{{item.specificationText}}">{{item.specificationText}}</view>
+              </view>
+              <view class="item-price">
+                <text class="price-current text-primary text-bold">¥{{item.price}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="remove-btn" bindtap="removeItem" data-cart-id="{{item.cartId}}">
+            <text class="iconfont icon-close text-gray"></text>
+          </view>
+        </view>
+        <view class="item-footer flex flex-between flex-center mt-20 pt-20 border-top">
+          <view class="spiciness" wx:if="{{item.spiciness > 0}}">
+            <text class="spiciness-icon spiciness-{{item.spiciness}}" wx:for="{{item.spiciness}}" wx:key="index">🌶️</text>
+          </view>
+          <view class="quantity-control">
+            <view class="quantity-btn minus" bindtap="decreaseQuantity" data-cart-id="{{item.cartId}}">
+              <text class="iconfont icon-minus"></text>
+            </view>
+            <text class="quantity-num">{{item.quantity}}</text>
+            <view class="quantity-btn plus" bindtap="increaseQuantity" data-cart-id="{{item.cartId}}">
+              <text class="iconfont icon-plus"></text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="remark-section card p-20 mb-20">
+        <view class="remark-title text-bold">口味备注</view>
+        <textarea class="remark-input mt-20" placeholder="请输入口味备注（如：少辣、不要香菜等）" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"></textarea>
+      </view>
+    </scroll-view>
+
+    <view class="cart-bar safe-area-bottom">
+      <view class="bar-left">
+        <view class="total-info">
+          <text class="total-label">合计:</text>
+          <text class="total-amount text-primary text-bold text-xx-large">¥{{cartTotal.totalAmount}}</text>
+        </view>
+        <view class="total-count text-gray text-small mt-10">
+          <text>共{{cartTotal.totalQuantity}}件商品</text>
+        </view>
+      </view>
+      <view class="bar-right">
+        <view class="submit-btn btn btn-primary btn-large {{submitting ? 'btn-disabled' : ''}}" bindtap="submitOrder">
+          <text>{{submitting ? '提交中...' : '去结算'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-mask" wx:if="{{!isLoggedIn && cart.length > 0}}">
+    <view class="login-box bg-white rounded-lg p-30">
+      <image class="login-icon" src="/assets/images/login-prompt.png" mode="aspectFit"></image>
+      <view class="login-title text-bold text-large mt-20">登录后即可点餐</view>
+      <view class="login-desc text-gray text-small mt-10">登录后即可享受会员优惠、积分等服务</view>
+      <view class="login-btn btn btn-primary btn-block mt-30" bindtap="goToLogin">
+        <text>立即登录</text>
+      </view>
+    </view>
+  </view>
+</view>

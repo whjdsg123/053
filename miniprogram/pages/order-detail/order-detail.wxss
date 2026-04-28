@@ -1,0 +1,184 @@
+.detail-page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 120rpx;
+}
+
+.status-section {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  text-align: center;
+  color: #FFFFFF;
+  padding: 60rpx 30rpx;
+}
+
+.status-icon {
+  font-size: 80rpx;
+}
+
+.status-text {
+  font-size: 36rpx;
+}
+
+.status-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.info-section, .dishes-section, .price-section, .order-info-section {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  margin: 0 20rpx 20rpx 20rpx;
+  overflow: hidden;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-label {
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.item-value {
+  color: #333333;
+  font-size: 28rpx;
+}
+
+.section-header {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.dish-item {
+  display: flex;
+  align-items: center;
+}
+
+.dish-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+}
+
+.dish-info {
+  height: 140rpx;
+}
+
+.dish-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.dish-spec, .dish-remark {
+  color: #999999;
+}
+
+.dish-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price-current {
+  font-size: 30rpx;
+}
+
+.price-original {
+  text-decoration: line-through;
+}
+
+.dish-quantity {
+  font-size: 26rpx;
+}
+
+.price-list {
+  padding: 30rpx;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.price-item.total {
+  border-top: 1rpx dashed #EEEEEE;
+  padding-top: 20rpx;
+}
+
+.info-list {
+  padding: 30rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+}
+
+.action-btn .iconfont {
+  font-size: 32rpx;
+}
+
+.action-text {
+  font-size: 26rpx;
+}
+
+.action-btn.cancel {
+  background-color: #F5F5F5;
+  border-radius: 40rpx;
+  margin: 0 10rpx;
+}
+
+.action-btn.cancel text {
+  color: #666666;
+  font-size: 26rpx;
+}
+
+.action-btn.primary {
+  background-color: #FF6B6B;
+  border-radius: 40rpx;
+  margin: 0 10rpx;
+}
+
+.action-btn.primary text {
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.text-line-through {
+  text-decoration: line-through;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.border-top {
+  border-top: 1rpx solid #F5F5F5;
+}
